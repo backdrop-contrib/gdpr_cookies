@@ -383,11 +383,20 @@ function gdpr_cookies_service_form_validate($form, &$form_state) {
  * Validation handler for 'Name' field to ensure it is unique.
  */
 function gdpr_cookies_service_name_validate($element, &$form_state) {
+  // Get the service object.
+  $service = $form_state['build_info']['args'][0];
+
   $name = $element['#value'];
   // Attempt to find a GDPR Cookies Service by the name entered.
   $query = new EntityFieldQuery();
   $query->entityCondition('entity_type', 'gdpr_cookies_service')
-        ->propertyCondition('name', $name);
+          ->propertyCondition('name', $name);
+  // If the service is not new, also check that for name clashes with services
+  // with a different id.
+  if (!property_exists($service, 'is_new')) {
+    $id = $service->id;
+    $query->propertyCondition('id', $id, '<>');
+  }
   $result = $query->execute();
   // If the result is not empty, it means an entity exists with that name.
   if (!empty($result)) {
