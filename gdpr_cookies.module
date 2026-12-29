@@ -70,6 +70,9 @@ function gdpr_cookies_init() {
  * Implements hook_exit().
  */
 function gdpr_cookies_exit() {
+  if (!function_exists('backdrop_get_path')) {
+    return;
+  }
   // Get current path value.
   $current_path = function_exists('current_path') ? current_path() : $_GET['q'];
 
@@ -832,7 +835,7 @@ function gdpr_cookies_filter_process($html) {
   // Set the proper encoding.
   $html = '<?xml encoding="UTF-8">' . $html;
   // Prevent adding DOCTYPE and HTML/BODY tags.
-  $dom->loadHTML($html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NOWARNING);
+  $dom->loadHTML($html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NOWARNING | LIBXML_NOERROR);
 
   // Use XPath to find all elements with srcdoc attribute.
   $xpath = new DOMXPath($dom);
