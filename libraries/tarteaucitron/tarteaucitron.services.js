@@ -1,4 +1,4 @@
-/*global tarteaucitron, ga, Shareaholic, stLight, clicky, top, google, Typekit, FB, ferankReady, IN, stButtons, twttr, PCWidget*/
+/*global tarteaucitron, ga, Shareaholic, stLight, clicky, top, google, Typekit, FB, IN, stButtons, twttr, PCWidget*/
 /*jslint regexp: true, nomen: true*/
 /* min ready */
 
@@ -32,6 +32,387 @@ tarteaucitron.services.iframe = {
             elem.style.height = tarteaucitron.getStyleSize(tarteaucitron.getElemAttr(elem, 'height'));
             return tarteaucitron.engage(id);
         });
+    }
+};
+
+// billetweb
+tarteaucitron.services.billetweb = {
+    "key": "billetweb",
+    "type": "support",
+    "name": "billetweb",
+    "uri": "https://www.billetweb.fr/fr-fr/mentions-legales",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        tarteaucitron.addScript('https://www.billetweb.fr/js/export.js');
+    }
+};
+
+// quantcast
+tarteaucitron.services.quantcast = {
+    "key": "quantcast",
+    "type": "ads",
+    "name": "Quantcast",
+    "uri": "https://legal.quantcast.com/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.quantcastId === undefined) {
+            return;
+        }
+
+        window._qevents = window._qevents || [];
+        window._qevents.push({
+            "qacct": tarteaucitron.user.quantcastId,
+            "labels": "_fp.event.PageView"
+        });
+
+        tarteaucitron.addScript('https://secure.quantserve.com/quant.js');
+    }
+};
+
+// openai
+tarteaucitron.services.openai = {
+    "key": "openai",
+    "type": "ads",
+    "name": "OpenAI",
+    "uri": "https://openai.com/policies/ad-policies/",
+    "needConsent": true,
+    "cookies": ['__obref'],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.openaiId === undefined) {
+            return;
+        }
+
+        !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+        oaiq("init",{pixelId:tarteaucitron.user.openaiId});
+    }
+};
+
+// userflow
+tarteaucitron.services.userflow = {
+    "key": "userflow",
+    "type": "support",
+    "name": "Userflow",
+    "uri": "https://www.userflow.com/policies/privacy",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.userflowId === undefined) {
+            return;
+        }
+
+        !function(){var e="undefined"==typeof window?{}:window,r=e.userflow;if(!r){var t="https://js.userflow.com/",n=null;r=e.userflow={_stubbed:!0,load:function(){return n||(n=new Promise((function(r,o){var s=document.createElement("script");s.async=!0;var a=e.USERFLOWJS_ENV_VARS||{};"es2020"===(a.USERFLOWJS_BROWSER_TARGET||function(e){for(var r=[[/Edg\//,/Edg\/(\d+)/,80],[/OPR\//,/OPR\/(\d+)/,67],[/Chrome\//,/Chrome\/(\d+)/,80],[/CriOS\//,/CriOS\/(\d+)/,100],[/Safari\//,/Version\/(\d+)/,14],[/Firefox\//,/Firefox\/(\d+)/,74]],t=0;t<r.length;t++){var n=r[t],o=n[0],s=n[1],a=n[2];if(e.match(o)){var l=e.match(new RegExp(s));if(l&&parseInt(l[1],10)>=a)return"es2020";break}}return"legacy"}(navigator.userAgent))?(s.type="module",s.src=a.USERFLOWJS_ES2020_URL||t+"es2020/userflow.js"):s.src=a.USERFLOWJS_LEGACY_URL||t+"legacy/userflow.js",s.onload=function(){r()},s.onerror=function(){document.head.removeChild(s),n=null;var e=new Error("Could not load Userflow.js");console.error(e.message),o(e)},document.head.appendChild(s)}))),n}};var o=e.USERFLOWJS_QUEUE=e.USERFLOWJS_QUEUE||[],s=function(e){r[e]=function(){var t=Array.prototype.slice.call(arguments);r.load(),o.push([e,null,t])}},a=function(e){r[e]=function(){var t,n=Array.prototype.slice.call(arguments);r.load();var s=new Promise((function(e,r){t={resolve:e,reject:r}}));return o.push([e,t,n]),s}},l=function(e,t){r[e]=function(){return t}};s("_setTargetEnv"),s("closeResourceCenter"),s("disableEvalJs"),s("init"),s("off"),s("on"),s("prepareAudio"),s("registerCustomInput"),s("remount"),s("reset"),s("setBaseZIndex"),s("setCustomInputSelector"),s("setCustomNavigate"),s("setCustomScrollIntoView"),s("setInferenceAttributeFilter"),s("setInferenceAttributeNames"),s("setInferenceClassNameFilter"),s("setResourceCenterLauncherHidden"),s("setScrollPadding"),s("setServerEndpoint"),s("setShadowDomEnabled"),s("setPageTrackingDisabled"),s("setUrlFilter"),s("openResourceCenter"),s("toggleResourceCenter"),a("endAll"),a("endAllFlows"),a("endChecklist"),a("group"),a("identify"),a("identifyAnonymous"),a("start"),a("startFlow"),a("startWalk"),a("track"),a("updateGroup"),a("updateUser"),l("getResourceCenterState",null),l("isIdentified",!1)}}();
+
+        userflow.init(tarteaucitron.user.userflowId);
+    }
+};
+
+// tidycal
+tarteaucitron.services.tidycal = {
+    "key": "tidycal",
+    "type": "support",
+    "name": "TidyCal",
+    "uri": "https://tidycal.com/privacy-policy",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        tarteaucitron.addScript('https://asset-tidycal.b-cdn.net/js/embed.js');
+    },
+    "fallback": function () {
+        "use strict";
+        var id = 'tidycal';
+        tarteaucitron.fallback(['tidycal-embed'], function (elem) {
+            return tarteaucitron.engage(id);
+        });
+    }
+};
+
+// slido
+tarteaucitron.services.slido = {
+    "key": "slido",
+    "type": "support",
+    "name": "Slido Event",
+    "uri": "https://www.slido.com/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+        tarteaucitron.fallback(['tac_slido'], function (x) {
+            var frame_title = (tarteaucitron.getElemAttr(x,"title")) ? tarteaucitron.getElemAttr(x,"title") : '',
+                width = tarteaucitron.getElemAttr(x,"width"),
+                height = tarteaucitron.getElemAttr(x,"height"),
+                allowfullscreen = tarteaucitron.getElemAttr(x,"allowfullscreen"),
+                slidoEvent = tarteaucitron.getElemAttr(x,"slidoEvent"),
+                style = tarteaucitron.getElemAttr(x,"style"),
+                url = "https://app.sli.do/event/" + slidoEvent;
+
+            var styleAttr = (width !== "" ? "width:" + tarteaucitron.getStyleSize(width) + ";" : "") + (height !== "" ? "height:" + tarteaucitron.getStyleSize(height) + ";" : "") + (style !== "" ? style : "");
+
+            return '<iframe title="' + frame_title + '" src="' + url + '" style="' + styleAttr + '" allowtransparency' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe>';
+        });
+    },
+    "fallback": function () {
+        "use strict";
+        var id = 'slido';
+        tarteaucitron.fallback(['tac_slido'], function (elem) {
+            elem.style.width = tarteaucitron.getStyleSize(tarteaucitron.getElemAttr(elem, 'width'));
+            elem.style.height = tarteaucitron.getStyleSize(tarteaucitron.getElemAttr(elem, 'height'));
+            return tarteaucitron.engage(id);
+        });
+    }
+};
+
+// userway
+tarteaucitron.services.userway = {
+    "key": "userway",
+    "type": "support",
+    "name": "Userway",
+    "uri": "https://userway.org",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.userwayId === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript('https://cdn.userway.org/widget.js', '', '', '', 'data-account', tarteaucitron.user.userwayId);
+    }
+};
+
+// statable
+tarteaucitron.services.statable = {
+    "key": "statable",
+    "type": "analytic",
+    "name": "Statable",
+    "uri": "https://statable.com/privacy",
+    "needConsent": false,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.statableSiteId === undefined) {
+            return;
+        }
+
+        if (tarteaucitron.user.statableHost === undefined) {
+            tarteaucitron.user.statableHost = 'statable.com';
+        }
+
+        tarteaucitron.addScript('https://' + tarteaucitron.user.statableHost + '/js/' + tarteaucitron.user.statableSiteId + '/s.js');
+    }
+};
+
+// brevochat
+tarteaucitron.services.brevochat = {
+    "key": "brevochat",
+    "type": "support",
+    "name": "Brevo Conversations",
+    "uri": "https://help.brevo.com/hc/fr/sections/18503544961042",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.brevoConversationsId === undefined) {
+            return;
+        }
+
+        window.BrevoConversationsID = tarteaucitron.user.brevoConversationsId;
+        window['BrevoConversations'] = window['BrevoConversations'] || function() {
+            (window['BrevoConversations'].q = window['BrevoConversations'].q || []).push(arguments);
+        };
+
+        tarteaucitron.addScript('https://conversations-widget.brevo.com/brevo-conversations.js');
+    }
+};
+
+// matomoheatmap
+tarteaucitron.services.matomoheatmap = {
+    "key": "matomoheatmap",
+    "type": "analytic",
+    "name": "Matomo Cloud (heatmap)",
+    "uri": "https://matomo.org/guide/manage-matomo/privacy/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        window._paq = window._paq || [];
+        _paq.push(['HeatmapSessionRecording::enable']);
+    },
+    "fallback": function () {
+        "use strict";
+
+        window._paq = window._paq || [];
+        _paq.push(['HeatmapSessionRecording::disable']);
+    }
+};
+
+// teambrain
+tarteaucitron.services.teambrain = {
+    "key": "teambrain",
+    "type": "analytic",
+    "name": "TeamBrain",
+    "uri": "https://teambrain.app/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.teambrainUrl === undefined || tarteaucitron.user.teambrainProxyUrl === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript(tarteaucitron.user.teambrainUrl, 'tb-ext-app', '', '', 'data-proxy-url', tarteaucitron.user.teambrainProxyUrl);
+    }
+};
+
+// usercom
+tarteaucitron.services.usercom = {
+    "key": "usercom",
+    "type": "analytic",
+    "name": "User.com",
+    "uri": "https://user.com/security/privacy-policy",
+    "needConsent": true,
+    "cookies": ['_ca_chat'],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.userId === undefined || tarteaucitron.user.userApiKey === undefined) {
+            return;
+        }
+
+        window.civchat = {
+            apiKey: tarteaucitron.user.userApiKey,
+        };
+
+        tarteaucitron.addScript('https://' + tarteaucitron.user.userId + '.user.com/widget.js');
+    }
+};
+
+// cjcom
+tarteaucitron.services.cjcom = {
+    "key": "cjcom",
+    "type": "ads",
+    "name": "CJ.com",
+    "uri": "https://www.cj.com/legal/privacy-policy-services",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.cjUserId === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript('https://www.mczbf.com/tags/'+tarteaucitron.user.cjUserId+'/tag.js', 'cjapitag');
+    }
+};
+
+// clickdimensions
+tarteaucitron.services.clickdimensions = {
+    "key": "clickdimensions",
+    "type": "ads",
+    "name": "Click Dimensions",
+    "uri": "https://clickdimensions.com/legal/privacy-policy/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.clickdimensionsAccountKey === undefined || tarteaucitron.user.clickdimensionsDomain === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript('https://analytics-eu.clickdimensions.com/ts.js', '', function() {
+            window.cdAnalytics = new clickdimensions.Analytics('analytics-eu.clickdimensions.com');
+            window.cdAnalytics.setAccountKey(tarteaucitron.user.clickdimensionsAccountKey);
+            window.cdAnalytics.setDomain(tarteaucitron.user.clickdimensionsDomain);
+            window.cdAnalytics.setScore(typeof(cdScore) == "undefined" ? 0 : (cdScore == 0 ? null : cdScore));
+            window.cdAnalytics.trackPage();
+        });
+    }
+};
+
+// madmetrics
+tarteaucitron.services.madmetrics = {
+    "key": "madmetrics",
+    "type": "ads",
+    "name": "MadMetrics",
+    "uri": "https://www.keyade.com/fr/politique-de-confidentialite/",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.madmetricsHostname === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript('https://static.madmetrics.com/ktck_seo_acd_pv-min.js', '', function() {
+            var clientId = tarteaucitron.user.madmetricsClientId,
+                siteId = tarteaucitron.user.madmetricsSiteId,
+                directId = tarteaucitron.user.madmetricsDirectId,
+                referalId = tarteaucitron.user.madmetricsReferalId,
+                llmId = tarteaucitron.user.madmetricsLlmId;
+            var _kTck = new KaTracker( clientId, siteId, directId, referalId, llmId );
+            _kTck.setBridge('https://' + tarteaucitron.user.madmetricsHostname + '/k_redirect_md.php');
+            _kTck.track();
+        });
+    }
+};
+
+// fillout
+tarteaucitron.services.fillout = {
+    "key": "fillout",
+    "type": "other",
+    "name": "Fillout",
+    "uri": "https://www.fillout.com/privacy",
+    "needConsent": true,
+    "cookies": [],
+    "js": function () {
+        "use strict";
+        tarteaucitron.fallback(['tac_fillout'], '');
+        tarteaucitron.addScript('https://server.fillout.com/embed/v1/');
+    },
+    "fallback": function () {
+        "use strict";
+        var id = 'fillout';
+        tarteaucitron.fallback(['tac_fillout'], function (elem) {
+            return tarteaucitron.engage(id);
+        });
+    }
+};
+
+// kompass
+tarteaucitron.services.kompass = {
+    "key": "kompass",
+    "type": "analytic",
+    "name": "Kompass",
+    "uri": "https://fr.kompass.com/l/cookie-use-policy",
+    "needConsent": true,
+    "cookies": ["kompass","gq_lead","_first_pageview","eqy_sessionid","eqy_siteid","cluid","eqy_company","gq_utm","_jsuid"],
+    "js": function () {
+        "use strict";
+
+        if (tarteaucitron.user.kompassId === undefined) {
+            return;
+        }
+
+        tarteaucitron.addScript('https://fr.kompass.com/leads/script.js?id=' + tarteaucitron.user.kompassId);
     }
 };
 
@@ -163,7 +544,14 @@ tarteaucitron.services.tolkaigenii = {
             return;
         }
 
-        tarteaucitron.addScript('https://genii-script.tolk.ai/lightchat.js', 'lightchat-bot', '', '', 'project-id', tarteaucitron.user.tolkaiGeniiProject);
+        var script;
+        script = document.createElement('script');
+        script.id = "lightchat-bot";
+        script.src = "https://genii-script.tolk.ai/lightchat.js";
+        script.async = true;
+        script.setAttribute("type", "module");
+        script.setAttribute("project-id", tarteaucitron.user.tolkaiGeniiProject);
+        document.getElementsByTagName('head')[0].appendChild(script);
     }
 };
 
@@ -183,7 +571,7 @@ tarteaucitron.services.seamlessaccess = {
         var uniqIds = [];
         tarteaucitron.fallback(['seamlessaccess_button'], function(x) {
             var uniqId = tarteaucitron.getElemAttr(x, 'id');
-            if (uniqId === undefined) {
+            if (uniqId === "") {
                 uniqId = '_' + Math.random().toString(36).substr(2, 9);
                 x.setAttribute('id', uniqId);
             }
@@ -742,6 +1130,13 @@ tarteaucitron.services.pianoanalytics = {
                 });
             }
         });
+    },
+    "fallback": function () {
+        if (tarteaucitron.parameters.pianoConsentMode === true) {
+            if (tarteaucitron.parameters.softConsentMode === false) {
+                this.js();
+            }
+        }
     }
 };
 
@@ -1365,7 +1760,11 @@ tarteaucitron.services.plausible = {
             return;
         }
 
-        tarteaucitron.addScript('https://plausible.io/js/script.js', '', '', '', 'data-domain', tarteaucitron.user.plausibleDomain);
+        if (tarteaucitron.user.plausibleEndpoint === undefined) {
+            tarteaucitron.user.plausibleEndpoint = 'plausible.io';
+        }
+
+        tarteaucitron.addScript('https://' + tarteaucitron.user.plausibleEndpoint + '/js/script.js', '', '', '', 'data-domain', tarteaucitron.user.plausibleDomain);
     }
 };
 
@@ -1548,6 +1947,13 @@ tarteaucitron.services.piwikpro = {
                 }
             }(i[c])
         }(window, "ppms", ["tm", "cm"]);
+    },
+    "fallback": function() {
+        if (tarteaucitron.parameters.piwikConsentMode === true) {
+            if (tarteaucitron.parameters.softConsentMode === false) {
+                this.js();
+            }
+        }
     }
 };
 
@@ -2294,28 +2700,6 @@ tarteaucitron.services.aduptech_retargeting = {
     }
 };
 
-// alexa
-tarteaucitron.services.alexa = {
-    "key": "alexa",
-    "type": "analytic",
-    "name": "Alexa",
-    "uri": "https://www.alexa.com/help/privacy",
-    "needConsent": true,
-    "cookies": ['__asc', '__auc'],
-    "js": function () {
-        "use strict";
-        if (tarteaucitron.user.alexaAccountID === undefined) {
-            return;
-        }
-        window._atrk_opts = {
-            atrk_acct: tarteaucitron.user.alexaAccountID,
-            domain: window.location.hostname.match(/[^\.]*\.[^.]*$/)[0],
-            dynamic: true
-        };
-        tarteaucitron.addScript('https://d31qbv1cthcecs.cloudfront.net/atrk.js');
-    }
-};
-
 // amazon
 tarteaucitron.services.amazon = {
     "key": "amazon",
@@ -2642,7 +3026,7 @@ tarteaucitron.services.artetv = {
                 video_frame,
                 video_allowfullscreen = tarteaucitron.getElemAttr(x, "allowfullscreen");
 
-            if (video_json === undefined) {
+            if (video_json === "") {
                 return "";
             }
 
@@ -2685,9 +3069,10 @@ tarteaucitron.services.dailymotion = {
                 showinfo = tarteaucitron.getElemAttr(x, "showinfo"),
                 autoplay = tarteaucitron.getElemAttr(x, "autoplay"),
                 api = tarteaucitron.getElemAttr(x, "api"),
+                playerId = tarteaucitron.getElemAttr(x, "playerId"),
                 params = 'info=' + showinfo + '&autoPlay=' + autoplay + '&api=' + api;
 
-            if (video_id === undefined) {
+            if (video_id === "") {
                 return "";
             }
             if (video_width !== "") {
@@ -2696,10 +3081,15 @@ tarteaucitron.services.dailymotion = {
             if (video_height !== undefined) {
                 styleAttr += 'height:' + tarteaucitron.getStyleSize(video_height) + ';';
             }
-            if (embed_type === undefined || !['video', 'playlist'].includes(embed_type)) {
+            if (embed_type === "" || !['video', 'playlist'].includes(embed_type)) {
                 embed_type = "video";
             }
-            video_frame = '<iframe title="' + frame_title + '" src="//www.dailymotion.com/embed/' + embed_type + '/' + video_id + '?' + params + '" style="' + styleAttr + '" ' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe>';
+
+            if (playerId !== "") {
+                video_frame = '<iframe title="' + frame_title + '" src="https://geo.dailymotion.com/player/' + playerId + '.html?' + params + '&' + embed_type + '=' + video_id + '" style="' + styleAttr + '" ' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe>';
+            } else {
+                video_frame = '<iframe title="' + frame_title + '" src="//www.dailymotion.com/embed/' + embed_type + '/' + video_id + '?' + params + '" style="' + styleAttr + '" ' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe>';
+            }
             return video_frame;
         });
     },
@@ -2831,7 +3221,7 @@ tarteaucitron.services.deezer = {
                 allowfullscreen = tarteaucitron.getElemAttr(x, "allowfullscreen"),
                 params;
 
-            if (deezer_id === undefined) {
+            if (deezer_id === "") {
                 return "";
             }
             if (deezer_width !== "") {
@@ -2840,16 +3230,16 @@ tarteaucitron.services.deezer = {
             if (deezer_height !== "") {
                 styleAttr += 'height:' + tarteaucitron.getStyleSize(deezer_height) + ';';
             }
-            if (embed_theme === undefined || !['auto', 'light', 'dark'].includes(embed_theme)) {
+            if (embed_theme === "" || !['auto', 'light', 'dark'].includes(embed_theme)) {
                 embed_theme = "auto";
             }
-            if (embed_type === undefined || !['album', 'track', 'playlist'].includes(embed_type)) {
+            if (embed_type === "" || !['album', 'track', 'playlist'].includes(embed_type)) {
                 embed_type = "album";
             }
-            if (radius === undefined || !['true', 'false'].includes(radius)) {
+            if (radius === "" || !['true', 'false'].includes(radius)) {
                 radius = "true";
             }
-            if (tracklist === undefined || !['true', 'false'].includes(tracklist)) {
+            if (tracklist === "" || !['true', 'false'].includes(tracklist)) {
                 tracklist = "true";
             }
             params = 'tracklist=' + tracklist + '&radius=' + radius;
@@ -3034,24 +3424,6 @@ tarteaucitron.services.facebookcomment = {
     }
 };
 
-// ferank
-tarteaucitron.services.ferank = {
-    "key": "ferank",
-    "type": "analytic",
-    "name": "FERank",
-    "uri": "https://www.ferank.fr/respect-vie-privee/#mesureaudience",
-    "needConsent": false,
-    "cookies": [],
-    "js": function () {
-        "use strict";
-        tarteaucitron.addScript('//static.ferank.fr/pixel.js', '', function () {
-            if (typeof tarteaucitron.user.ferankMore === 'function') {
-                tarteaucitron.user.ferankMore();
-            }
-        });
-    }
-};
-
 // pingdom
 tarteaucitron.services.pingdom = {
     "key": "pingdom",
@@ -3124,30 +3496,6 @@ tarteaucitron.services.stonly = {
         tarteaucitron.addScript('https://js.stripe.com/v3/');
     }
 };*/
-
-// ferank pub
-tarteaucitron.services.ferankpub = {
-    "key": "ferankpub",
-    "type": "ads",
-    "name": "FERank (pub)",
-    "uri": "https://www.ferank.fr/respect-vie-privee/#regiepublicitaire",
-    "needConsent": false,
-    "cookies": [],
-    "js": function () {
-        "use strict";
-        tarteaucitron.addScript('//static.ferank.fr/publicite.async.js');
-        if (tarteaucitron.isAjax === true) {
-            if (typeof ferankReady === 'function') {
-                ferankReady();
-            }
-        }
-    },
-    "fallback": function () {
-        "use strict";
-        var id = 'ferankpub';
-        tarteaucitron.fallback(['ferank-publicite'], tarteaucitron.engage(id));
-    }
-};
 
 // get+
 tarteaucitron.services.getplus = {
@@ -3509,8 +3857,13 @@ tarteaucitron.services.googleads = {
             return;
         }
 
+        var customDomain = "www.googletagmanager.com";
+        if (tarteaucitron.user.googleadsCustomDomain !== undefined && tarteaucitron.user.googleadsCustomDomain !== "") {
+            customDomain = tarteaucitron.user.googleadsCustomDomain;
+        }
+
         window.dataLayer = window.dataLayer || [];
-        tarteaucitron.addScript('https://www.googletagmanager.com/gtag/js?id=' + tarteaucitron.user.googleadsId, '', function () {
+        tarteaucitron.addScript('https://' + customDomain + '/gtag/js?id=' + tarteaucitron.user.googleadsId, '', function () {
             window.gtag = function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
             var additional_config_info = (timeExpire !== undefined) ? {'anonymize_ip': true, 'cookie_expires': timeExpire / 1000} : {'anonymize_ip': true};
@@ -3555,8 +3908,13 @@ tarteaucitron.services.gtag = {
             return;
         }
 
+        var customDomain = "www.googletagmanager.com";
+        if (tarteaucitron.user.gtagCustomDomain !== undefined && tarteaucitron.user.gtagCustomDomain !== "") {
+            customDomain = tarteaucitron.user.gtagCustomDomain;
+        }
+
         window.dataLayer = window.dataLayer || [];
-        tarteaucitron.addScript('https://www.googletagmanager.com/gtag/js?id=' + tarteaucitron.user.gtagUa, '', function () {
+        tarteaucitron.addScript('https://' + customDomain + '/gtag/js?id=' + tarteaucitron.user.gtagUa, '', function () {
             window.gtag = function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
             var additional_config_info = (timeExpire !== undefined) ? {'anonymize_ip': true, 'cookie_expires': timeExpire / 1000} : {'anonymize_ip': true};
@@ -3645,7 +4003,7 @@ tarteaucitron.services.genially = {
 
             var styleAttr = (width !== "" ? "width:" + tarteaucitron.getStyleSize(width) + ";" : "") + (height !== "" ? "height:" + tarteaucitron.getStyleSize(height) + ";" : "");
 
-            return '<div style="position: relative; padding-bottom: 109.00%; padding-top: 0; height: 0;"><iframe style="position: absolute; top: 0; left: 0;' + styleAttr + '" title="' + frame_title + '" src="https://view.genial.ly/' + geniallyid + '" allowtransparency ' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe></div>';
+            return '<iframe style="' + styleAttr + '" title="' + frame_title + '" src="https://view.genial.ly/' + geniallyid + '" allowtransparency ' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + '></iframe>';
         });
     },
     "fallback": function () {
@@ -3684,7 +4042,7 @@ tarteaucitron.services.googlemaps = {
             googleMapsLibraries = '&libraries=' + tarteaucitron.user.googlemapsLibraries;
         }
 
-        tarteaucitron.addScript('//maps.googleapis.com/maps/api/js?v=3.exp&key=' + tarteaucitron.user.googlemapsKey + '&callback=' + tarteaucitron.user.mapscallback + googleMapsLibraries);
+        tarteaucitron.addScript('https://maps.googleapis.com/maps/api/js?loading=async&v=3.exp&key=' + tarteaucitron.user.googlemapsKey + '&callback=' + tarteaucitron.user.mapscallback + googleMapsLibraries);
 
         window.tac_googlemaps_callback = function () {
             tarteaucitron.fallback(['googlemaps-canvas'], function (x) {
@@ -3861,7 +4219,20 @@ tarteaucitron.services.googletagmanager = {
             'gtm.start': new Date().getTime(),
             event: 'gtm.js'
         });
-        tarteaucitron.addScript('https://www.googletagmanager.com/gtm.js?id=' + tarteaucitron.user.googletagmanagerId);
+
+        var customDomain = "www.googletagmanager.com";
+        if (tarteaucitron.user.googletagmanagerCustomDomain !== undefined && tarteaucitron.user.googletagmanagerCustomDomain !== "") {
+            customDomain = tarteaucitron.user.googletagmanagerCustomDomain;
+        }
+
+        tarteaucitron.addScript('https://' + customDomain + '/gtm.js?id=' + tarteaucitron.user.googletagmanagerId);
+    },
+    "fallback": function () {
+        if (tarteaucitron.parameters.googleConsentMode === true) {
+            if (tarteaucitron.parameters.softConsentMode === false) {
+                this.js();
+            }
+        }
     }
 };
 
@@ -3884,10 +4255,22 @@ tarteaucitron.services.multiplegoogletagmanager = {
             event: 'gtm.js'
         });
 
+        var customDomain = "www.googletagmanager.com";
+        if (tarteaucitron.user.multiplegoogletagmanagerCustomDomain !== undefined && tarteaucitron.user.multiplegoogletagmanagerCustomDomain !== "") {
+            customDomain = tarteaucitron.user.multiplegoogletagmanagerCustomDomain;
+        }
+
         tarteaucitron.user.multiplegoogletagmanagerId.forEach(function (id) {
-            tarteaucitron.addScript('https://www.googletagmanager.com/gtm.js?id=' + id);
+            tarteaucitron.addScript('https://' + customDomain + '/gtm.js?id=' + id);
         });
 
+    },
+    "fallback": function () {
+        if (tarteaucitron.parameters.googleConsentMode === true) {
+            if (tarteaucitron.parameters.softConsentMode === false) {
+                this.js();
+            }
+        }
     }
 };
 
@@ -3938,7 +4321,12 @@ tarteaucitron.services.hubspot = {
             return;
         }
 
-        tarteaucitron.addScript('//js.hs-scripts.com/' + tarteaucitron.user.hubspotId + '.js', 'hs-script-loader');
+        var tac_businessUnitId = "";
+        if (tarteaucitron.user.hubspotBusinessUnitId !== undefined && tarteaucitron.user.hubspotBusinessUnitId !== null && tarteaucitron.user.hubspotBusinessUnitId !== "") {
+            tac_businessUnitId = "?businessUnitId=" + tarteaucitron.user.hubspotBusinessUnitId;
+        }
+
+        tarteaucitron.addScript('//js.hs-scripts.com/' + tarteaucitron.user.hubspotId + '.js' + tac_businessUnitId, 'hs-script-loader');
     }
 };
 
@@ -3955,6 +4343,7 @@ tarteaucitron.services.instagram = {
         tarteaucitron.fallback(['instagram_post'], function (x) {
             var frame_title = tarteaucitron.getElemAttr(x, "title") || 'Instagram iframe',
                 post_id = tarteaucitron.getElemAttr(x, 'postId'),
+                page_id = tarteaucitron.getElemAttr(x, 'pageId'),
                 post_permalink = tarteaucitron.getElemAttr(x, 'data-instgrm-permalink'),
                 embed_width = tarteaucitron.getElemAttr(x, 'width'),
                 embed_height = tarteaucitron.getElemAttr(x, 'height'),
@@ -3967,18 +4356,19 @@ tarteaucitron.services.instagram = {
                 return '';
             }
 
-            if (post_id === undefined) {
+            var post_link = post_id !== "" ? 'p/' + post_id : (page_id !== "" ? page_id : "");
+            if (post_link === "") {
                 return "";
             }
 
             if (embed_width !== "") {
-                styleAttr = 'width:' + tarteaucitron.getStyleSize(embed_width) + ';';
+                styleAttr += 'width:' + tarteaucitron.getStyleSize(embed_width) + ';';
             }
             if (embed_height !== "") {
-                styleAttr = 'height:' + tarteaucitron.getStyleSize(embed_height) + ';';
+                styleAttr += 'height:' + tarteaucitron.getStyleSize(embed_height) + ';';
             }
 
-            post_frame = '<iframe title="' + frame_title + '" src="//www.instagram.com/p/' + post_id + '/embed" style="' + styleAttr + '"></iframe>';
+            post_frame = '<iframe title="' + frame_title + '" src="//www.instagram.com/' + post_link + '/embed" style="' + styleAttr + '"></iframe>';
 
             return post_frame;
         });
@@ -4566,7 +4956,7 @@ tarteaucitron.services.soundcloud = {
 
             var allowAutoplay = autoplay === 'true' ? 'allow="autoplay"' : '';
 
-            if (playable_id === undefined && playable_url === undefined) {
+            if (playable_id === "" && playable_url === "") {
                 return "";
             }
 
@@ -4613,10 +5003,10 @@ tarteaucitron.services.spotify = {
                 spotify_id = tarteaucitron.getElemAttr(x, "spotifyID"),
                 spotify_width = tarteaucitron.getElemAttr(x, "width"),
                 spotify_height = tarteaucitron.getElemAttr(x, "height"),
-                styleAttr = "",
+                styleAttr = "border-radius:12px;",
                 spotify_frame;
 
-            if (spotify_id === undefined) {
+            if (spotify_id === "") {
                 return "";
             }
             if (spotify_width !== "") {
@@ -4935,14 +5325,14 @@ tarteaucitron.services.vimeo = {
                 video_qs = "",
                 attrs = ["title", "byline", "portrait", "loop", "autoplay", "autopause", "background", "color", "controls", "maxheight", "maxwidth", "muted", "playsinline", "speed", "transparent"],
                 params = attrs.filter(function (a) {
-                    return tarteaucitron.getElemAttr(x, a) !== null;
+                    return tarteaucitron.getElemAttr(x, a) !== "";
                 }).map(function (a) {
                     return a + "=" + tarteaucitron.getElemAttr(x, a);
                 }),
 
                 video_frame;
 
-            if (video_id === undefined) {
+            if (video_id === "") {
                 return "";
             }
 
@@ -5217,7 +5607,7 @@ tarteaucitron.services.youtube = {
     "name": "YouTube",
     "uri": "https://policies.google.com/privacy",
     "needConsent": true,
-    "cookies": ['VISITOR_INFO1_LIVE', 'YSC', 'PREF', 'GEUP'],
+    "cookies": ['VISITOR_INFO1_LIVE', 'YSC', 'PREF'],
     "js": function () {
         "use strict";
         tarteaucitron.fallback(['youtube_player'], function (x) {
@@ -5225,6 +5615,7 @@ tarteaucitron.services.youtube = {
                 video_id = tarteaucitron.getElemAttr(x, "videoID"),
                 srcdoc = tarteaucitron.getElemAttr(x, "srcdoc"),
                 loading = tarteaucitron.getElemAttr(x, "loading"),
+                referrerpolicy = tarteaucitron.getElemAttr(x, "referrerpolicy"),
                 video_width = tarteaucitron.getElemAttr(x, "width"),
                 video_height = tarteaucitron.getElemAttr(x, "height"),
                 styleAttr = "",
@@ -5234,7 +5625,7 @@ tarteaucitron.services.youtube = {
                 end = tarteaucitron.getElemAttr(x, "end"),
                 attrs = ["theme", "rel", "controls", "showinfo", "autoplay", "mute", "start", "end", "loop", "enablejsapi"],
                 params = attrs.filter(function (a) {
-                    return tarteaucitron.getElemAttr(x, a) !== null;
+                    return tarteaucitron.getElemAttr(x, a) !== "";
                 }).map(function (a) {
                     return a + "=" + tarteaucitron.getElemAttr(x, a);
                 }).join("&");
@@ -5243,7 +5634,7 @@ tarteaucitron.services.youtube = {
                 params = params + "&playlist=" + video_id;
             }
 
-            if (video_id === undefined) {
+            if (video_id === "") {
                 return "";
             }
             if (video_width !== "") {
@@ -5265,7 +5656,13 @@ tarteaucitron.services.youtube = {
                 loading = '';
             }
 
-            video_frame = '<iframe title="' + frame_title + '" style="' + styleAttr + '" src="//www.youtube-nocookie.com/embed/' + video_id + '?' + params + '"' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + ' ' + srcdoc + ' ' + loading + '></iframe>';
+            if (referrerpolicy !== undefined && referrerpolicy !== null && referrerpolicy !== "") {
+                referrerpolicy = 'referrerpolicy="' + referrerpolicy + '" ';
+            } else {
+                referrerpolicy = '';
+            }
+
+            video_frame = '<iframe title="' + frame_title + '" style="' + styleAttr + '" src="//www.youtube-nocookie.com/embed/' + video_id + '?' + params + '"' + (allowfullscreen == '0' ? '' : ' webkitallowfullscreen mozallowfullscreen allowfullscreen') + ' ' + srcdoc + ' ' + referrerpolicy + ' ' + loading + '></iframe>';
             return video_frame;
         });
     },
@@ -5287,7 +5684,7 @@ tarteaucitron.services.youtubeplaylist = {
     "name": "YouTube (playlist)",
     "uri": "https://policies.google.com/privacy",
     "needConsent": true,
-    "cookies": ['VISITOR_INFO1_LIVE', 'YSC', 'PREF', 'GEUP'],
+    "cookies": ['VISITOR_INFO1_LIVE', 'YSC', 'PREF'],
     "js": function () {
         "use strict";
         tarteaucitron.fallback(['youtube_playlist_player'], function (x) {
@@ -5300,7 +5697,7 @@ tarteaucitron.services.youtubeplaylist = {
                 allowfullscreen = tarteaucitron.getElemAttr(x, "allowfullscreen"),
                 params = 'theme=' + tarteaucitron.getElemAttr(x, "theme") + '&rel=' + tarteaucitron.getElemAttr(x, "rel") + '&controls=' + tarteaucitron.getElemAttr(x, "controls") + '&showinfo=' + tarteaucitron.getElemAttr(x, "showinfo") + '&autoplay=' + tarteaucitron.getElemAttr(x, "autoplay") + '&mute=' + tarteaucitron.getElemAttr(x, "mute");
 
-            if (playlist_id === undefined) {
+            if (playlist_id === "") {
                 return "";
             }
             if (video_width !== "") {
@@ -5423,6 +5820,10 @@ tarteaucitron.services.facebookpixel = {
         n.version = '2.0';
         n.queue = [];
         tarteaucitron.addScript('https://connect.facebook.net/en_US/fbevents.js');
+        // Must be set before init, otherwise the pixel never loads the Conversions API Gateway plugin
+        if (typeof tarteaucitron.user.facebookpixelOpenBridge === 'string') {
+            fbq('set', 'openbridge', tarteaucitron.user.facebookpixelId, tarteaucitron.user.facebookpixelOpenBridge);
+        }
         fbq('init', tarteaucitron.user.facebookpixelId);
         fbq('track', 'PageView');
 
@@ -5451,7 +5852,7 @@ tarteaucitron.services.issuu = {
                 issuu_frame,
                 issuu_embed;
 
-            if (issuu_id === undefined) {
+            if (issuu_id === "") {
                 return "";
             }
             if (issuu_width !== "") {
@@ -5462,7 +5863,7 @@ tarteaucitron.services.issuu = {
             }
 
 
-            if (issuu_id.match(/\d+\/\d+/)) { issuu_embed = '#' + issuu_id; } else if (issuu_id.match(/d=(.*)&u=(.*)/)) { issuu_embed = '?' + issuu_id; }
+            if (issuu_id.match(/^\d+\/\d+$/)) { issuu_embed = '#' + issuu_id; } else { issuu_embed = '?' + issuu_id; }
 
 
             issuu_frame = '<iframe title="' + frame_title + '" style="' + styleAttr + '" src="//e.issuu.com/embed.html' + issuu_embed + '"></iframe>';
@@ -5531,9 +5932,14 @@ tarteaucitron.services.multiplegtag = {
         "use strict";
         window.dataLayer = window.dataLayer || [];
 
+        var customDomain = "www.googletagmanager.com";
+        if (tarteaucitron.user.multiplegtagCustomDomain !== undefined && tarteaucitron.user.multiplegtagCustomDomain !== "") {
+            customDomain = tarteaucitron.user.multiplegtagCustomDomain;
+        }
+
         if (tarteaucitron.user.multiplegtagUa !== undefined) {
             tarteaucitron.user.multiplegtagUa.forEach(function (ua) {
-                tarteaucitron.addScript('https://www.googletagmanager.com/gtag/js?id=' + ua, '', function () {
+                tarteaucitron.addScript('https://' + customDomain + '/gtag/js?id=' + ua, '', function () {
                     window.gtag = function gtag() { dataLayer.push(arguments); }
                     gtag('js', new Date());
                     var additional_config_info = (timeExpire !== undefined) ? {'anonymize_ip': true, 'cookie_expires': timeExpire / 1000} : {'anonymize_ip': true};
@@ -5696,9 +6102,9 @@ tarteaucitron.services.matomocloud = {
     "key": "matomocloud",
     "type": "analytic",
     "name": "Matomo Cloud (privacy by design)",
-    "uri": "https://matomo.org/faq/general/faq_146/",
+    "uri": "https://matomo.org/guide/manage-matomo/privacy/",
     "needConsent": true,
-    "cookies": ['_pk_ref', '_pk_cvar', '_pk_id', '_pk_ses', '_pk_hsr', 'mtm_consent', 'matomo_ignore', 'matomo_sessid'],
+    "cookies": ['_pk_ref', '_pk_cvar', '_pk_id', '_pk_ses', '_pk_hsr', 'mtm_consent', 'mtm_measurement_consent', 'matomo_ignore', 'matomo_sessid'],
     "js": function () {
         "use strict";
         if (tarteaucitron.user.matomoId === undefined) {
@@ -5707,7 +6113,40 @@ tarteaucitron.services.matomocloud = {
 
         window._paq = window._paq || [];
 
-        if (tarteaucitron.user.matomoFullTracking === true) {
+        // waiting for Matomo to be ready to check first party cookies
+        var interval = setInterval(function () {
+            if (typeof Matomo === 'undefined') return
+
+            clearInterval(interval)
+
+            // make Matomo cookie accessible by getting tracker
+            Matomo.getTracker();
+
+            // looping through cookies
+            var theCookies = document.cookie.split(';');
+            for (var i = 1; i <= theCookies.length; i++) {
+                var cookie = theCookies[i - 1].split('=');
+                var cookieName = cookie[0].trim();
+
+                // if cookie starts like a matomo one, register it
+                if (cookieName.indexOf('_pk_') === 0 &&
+                    tarteaucitron.services.matomocloud.cookies.indexOf(cookieName) === -1) {
+                    tarteaucitron.services.matomocloud.cookies.push(cookieName);
+                }
+            }
+        }, 100);
+        setTimeout(function () {
+            clearInterval(interval);
+        }, 10000);
+
+        if (tarteaucitron.user.matomoHybrid === true) {
+            window._paq.push(["requireConsentForRestrictedData"]); // toujours en premier
+            window._paq.push(["rememberConsentGiven"]);
+            if (tarteaucitron.services.matomocloud.pageViewSent === true) {
+                return; // page vue déjà envoyée sur cette page : Matomo envoie un ping
+            }
+            tarteaucitron.services.matomocloud.pageViewSent = true;
+        } else if (tarteaucitron.user.matomoFullTracking === true) {
             window._paq.push(["requireCookieConsent"]);
             window._paq.push(["setCookieConsentGiven"]);
             window._paq.push(["trackAllContentImpressions"]);
@@ -5733,28 +6172,6 @@ tarteaucitron.services.matomocloud = {
         if (typeof tarteaucitron.user.matomocloudMore === 'function') {
             tarteaucitron.user.matomocloudMore();
         }
-
-        // waiting for Matomo to be ready to check first party cookies
-        var interval = setInterval(function () {
-            if (typeof Matomo === 'undefined') return
-
-            clearInterval(interval)
-
-            // make Matomo cookie accessible by getting tracker
-            Matomo.getTracker();
-
-            // looping through cookies
-            var theCookies = document.cookie.split(';');
-            for (var i = 1; i <= theCookies.length; i++) {
-                var cookie = theCookies[i - 1].split('=');
-                var cookieName = cookie[0].trim();
-
-                // if cookie starts like a matomo one, register it
-                if (cookieName.indexOf('_pk_') === 0) {
-                    tarteaucitron.services.matomo.cookies.push(cookieName);
-                }
-            }
-        }, 100);
     },
     "fallback": function () {
         "use strict";
@@ -5763,14 +6180,23 @@ tarteaucitron.services.matomocloud = {
         }
 
         window._paq = window._paq || [];
-        if (tarteaucitron.user.matomoFullTracking === true) {
+        if (tarteaucitron.user.matomoHybrid === true) {
+            window._paq.push(["requireConsentForRestrictedData"]); // toujours en premier
+            window._paq.push(["forgetConsentGiven"]); // la mesure continue sous exemption
+            if (tarteaucitron.services.matomocloud.pageViewSent === true) {
+                return; // refus après acceptation sur la même page : pas de seconde page vue
+            }
+            tarteaucitron.services.matomocloud.pageViewSent = true;
+        } else if (tarteaucitron.user.matomoFullTracking === true) {
             window._paq.push(["requireCookieConsent"]);
         } else {
             window._paq.push(["requireConsent"]);
         }
         window._paq.push(["setSiteId", tarteaucitron.user.matomoId]);
         window._paq.push(["setTrackerUrl", tarteaucitron.user.matomoHost + "matomo.php"]);
-        window._paq.push(["trackPageView"]);
+        if (tarteaucitron.user.matomoDontTrackPageView !== true) {
+            window._paq.push(["trackPageView"]);
+        }
         window._paq.push(["enableLinkTracking"]);
 
         if (typeof tarteaucitron.user.matomocloudMore === 'function') {
@@ -5792,7 +6218,7 @@ tarteaucitron.services.matomotm = {
     "name": "Matomo Tag Manager",
     "uri": "https://matomo.org/privacy/",
     "needConsent": true,
-    "cookies": [],
+    "cookies": ['_pk.id', '_pk.sess'],
     "js": function () {
         "use strict";
         if (tarteaucitron.user.matomotmUrl === undefined) {
@@ -5803,6 +6229,37 @@ tarteaucitron.services.matomotm = {
         _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
 
         tarteaucitron.addScript(tarteaucitron.user.matomotmUrl);
+    },
+    "fallback": function () {
+        "use strict";
+        if (tarteaucitron.user.matomotmUrl === undefined) {
+            return;
+        }
+
+        if (tarteaucitron.parameters.softConsentMode === true) {
+            return;
+        }
+
+        var _mtm = window._mtm = window._mtm || [];
+        _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['forgetCookieConsentGiven']);
+        _paq.push(['deleteCookies']);
+
+        tarteaucitron.addScript(tarteaucitron.user.matomotmUrl);
+
+        var theCookies = document.cookie.split(';');
+        for (var i = 1; i <= theCookies.length; i++) {
+            var cookie = theCookies[i - 1].split('=');
+            var cookieName = cookie[0].trim();
+
+            // if cookie starts like a matomo one, register it
+            if (cookieName.indexOf('_pk_') === 0) {
+                tarteaucitron.services.matomotm.cookies.push(cookieName);
+            }
+        }
+        tarteaucitron.cookie.purge(tarteaucitron.services.matomotm.cookies);
     }
 };
 
@@ -5895,7 +6352,7 @@ tarteaucitron.services.matterport = {
                 matterport_allowfullscreen = tarteaucitron.getElemAttr(x, 'allowfullscreen'),
                 matterport_frame;
 
-            if (matterport_id === undefined) {
+            if (matterport_id === "") {
                 return "";
             }
             if (matterport_width !== "") {
@@ -5904,7 +6361,7 @@ tarteaucitron.services.matterport = {
             if (matterport_height !== undefined) {
                 styleAttr += 'height:' + tarteaucitron.getStyleSize(matterport_height) + ';';
             }
-            if (matterport_parameters === undefined) {
+            if (matterport_parameters === "") {
                 return "";
             }
 
@@ -6160,7 +6617,7 @@ tarteaucitron.services.ausha = {
                 useshowid = tarteaucitron.getElemAttr(x, 'data-useshowid'),
                 color = tarteaucitron.getElemAttr(x, 'data-color');
 
-            if (podcast_id === undefined) {
+            if (podcast_id === "") {
                 return "";
             }
 
@@ -6225,12 +6682,12 @@ tarteaucitron.services.bandcamp = {
                 styleAttr = "",
                 attrs = ["size", "bgcol", "linkcol", "artwork", "minimal", "tracklist", "package", "transparent"],
                 params = attrs.filter(function (a) {
-                    return tarteaucitron.getElemAttr(x, a) !== null;
+                    return tarteaucitron.getElemAttr(x, a) !== "";
                 }).map(function (a) {
                     if (a && a.length > 0) return a + "=" + tarteaucitron.getElemAttr(x, a);
                 }).join("/");
 
-            if (album_id === null) {
+            if (album_id === "") {
                 return "";
             }
 
@@ -6678,14 +7135,16 @@ tarteaucitron.services.canalu = {
         tarteaucitron.fallback(['canalu_player'], function (x) {
             var frame_title = (tarteaucitron.getElemAttr(x,"title")) ? tarteaucitron.getElemAttr(x,"title") : 'Canal-u.tv iframe',
                 video_title = tarteaucitron.getElemAttr(x, "videoTitle"),
-                frame_url = 'https://www.canal-u.tv/embed/' + video_title;
+                frame_url = 'https://www.canal-u.tv/embed/' + video_title,
+                width = tarteaucitron.getElemAttr(x, 'width'),
+                height = tarteaucitron.getElemAttr(x, 'height');
 
-            return '<div style="position:relative;padding-bottom:56.25%;padding-top:10px;height:0;overflow:hidden;">' +
-                '<iframe title="' + frame_title + '" src="' + frame_url + '?width=100%&amp;height=100%" ' +
-                'style="position:absolute;top:0;left:0;width:100%;height: 100%;" ' +
+            var styleAttr = (width !== "" ? "width:" + tarteaucitron.getStyleSize(width) + ";" : "") + (height !== "" ? "height:" + tarteaucitron.getStyleSize(height) + ";" : "");
+
+            return '<iframe title="' + frame_title + '" src="' + frame_url + '?width=100%&amp;height=100%" ' +
+                'style="' + styleAttr + '" ' +
                 'allowfullscreen>' +
-                '</iframe>' +
-                '</div>';
+                '</iframe>';
         });
     },
     "fallback": function () {
@@ -6848,7 +7307,7 @@ tarteaucitron.services.archive = {
                 styleAttr = "",
                 video_frame;
 
-            if (video_id === undefined) {
+            if (video_id === "") {
                 return "";
             }
             if (video_width !== "") {
@@ -6887,7 +7346,7 @@ tarteaucitron.services.gallica = {
                 src = tarteaucitron.getElemAttr(x, "data-src"),
                 style = tarteaucitron.getElemAttr(x, "data-style"),
                 frame;
-            if (src === undefined) {
+            if (src === "") {
                 return "";
             }
             frame = '<iframe title="' + frame_title + '" style="'+ style + '" src="' + src + '"></iframe>';
@@ -6907,11 +7366,11 @@ tarteaucitron.services.gallica = {
 // crisp
 tarteaucitron.services.crisp = {
     "key": "crisp",
-    "type": "other",
+    "type": "support",
     "name": "Crisp Chat",
     "uri": "https://help.crisp.chat/en/article/crisp-chatbox-cookie-ip-policy-1147xor/",
-    "needConsent": false,
-    "cookies": ['crisp-client', '__cfduid'],
+    "needConsent": true,
+    "cookies": ['crisp-client'],
     "js": function () {
         "use strict";
 
@@ -6923,6 +7382,16 @@ tarteaucitron.services.crisp = {
         window.CRISP_WEBSITE_ID = tarteaucitron.user.crispID;
 
         tarteaucitron.addScript('https://client.crisp.chat/l.js');
+
+        var theCookies = document.cookie.split(';');
+        for (var i = 1; i <= theCookies.length; i++) {
+            var cookie = theCookies[i - 1].split('=');
+            var cookieName = cookie[0].trim();
+
+            if (cookieName.indexOf('crisp-client') === 0) {
+                tarteaucitron.services.crisp.cookies.push(cookieName);
+            }
+        }
     }
 };
 

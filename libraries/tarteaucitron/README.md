@@ -1,25 +1,110 @@
-
-[![](https://data.jsdelivr.com/v1/package/npm/tarteaucitronjs/badge)](https://www.jsdelivr.com/package/npm/tarteaucitronjs)
-[![npm](https://img.shields.io/npm/v/tarteaucitronjs.svg)](https://www.npmjs.com/package/tarteaucitronjs) [![GitHub contributors](https://img.shields.io/github/contributors/AmauriC/tarteaucitron.js.svg)](https://github.com/AmauriC/tarteaucitron.js/graphs/contributors) [![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub)](https://github.com/sponsors/AmauriC) 
+<img width="1500" height="500" alt="tarteaucitronio" src="https://github.com/user-attachments/assets/f97925d4-3c9d-4ba9-af96-daa3365b691f" />
 
 
-👋 Hey, I'm Amauri, a french dev that build a GDPR friendly cookie manager.
+# tarteaucitron.js — Open-source cookie consent manager
 
-tarteaucitron was initially a simple script for my personal blog (in 2013), a few months later, the Github repository is opened and tarteaucitron is now reliable and recognized.
+[![jsDelivr downloads](https://data.jsdelivr.com/v1/package/npm/tarteaucitronjs/badge)](https://www.jsdelivr.com/package/npm/tarteaucitronjs)
+[![npm version](https://img.shields.io/npm/v/tarteaucitronjs.svg)](https://www.npmjs.com/package/tarteaucitronjs)
+[![GitHub contributors](https://img.shields.io/github/contributors/AmauriC/tarteaucitron.js.svg)](https://github.com/AmauriC/tarteaucitron.js/graphs/contributors)
+[![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4)](https://tarteaucitron.io/en/thanks-sponsors/)
 
-The european cookie law regulates the management of cookies and you should ask your visitors their consent before exposing them to third party services.
+**Add a cookie consent banner to your website and let visitors control third-party services.**
 
-Clearly this script will:
-- Disable all services by default,
-- Display a banner on the first page view and a small one on other pages,
-- Display a panel to allow or deny each services one by one,
-- Store the consent in a cookie for 365 days.
+tarteaucitron.js is a free, open-source JavaScript consent manager created and maintained by [Amauri Champeaux](https://amauri.io/en/), an independent developer based in France.
 
-Bonus:
-- Load service when user click on Allow (without reload of the page),
-- Incorporate a fallback system (display a link instead of social button and a static banner instead of advertising).
+It provides the consent interface and service controls for your consent management platform (CMP) setup, helping you implement GDPR / RGPD consent requirements on your website.
+
+Use it to manage consent for analytics, advertising, embedded videos, social widgets and other supported third-party services.
+
+[Installation guide](https://tarteaucitron.io/en/free-installation-open-source/) · [Website and Pro service](https://tarteaucitron.io/) · [Support the project](https://tarteaucitron.io/en/thanks-sponsors/)
+
+## Features
+
+- **Cookie consent banner:** offer visitors clear choices to accept, reject or customize their consent.
+- **Service-level preferences:** let visitors manage individual services from a dedicated panel.
+- **Consent-based loading:** keep configured services requiring consent blocked until permission is granted, with explicit consent enabled.
+- **Content placeholders:** display a fallback for supported embedded content while consent is pending or refused.
+- **Loading without a page refresh:** load supported services when visitors accept them.
+- **Customizable interface:** configure the banner layout, texts, colors and consent options, or fully customize its appearance using CSS.
+- **Accessibility options:** adjust the panel's position in the document and provide a way to reopen consent preferences.
+- **Consent Mode integrations:** support Google Consent Mode v2, Bing Consent Mode and Piano Analytics Consent Mode.
+
+<img width="1194" height="839" alt="screenshot-3" src="https://github.com/user-attachments/assets/3ad11276-fc39-4349-b0d3-6cb70f943285" />
+
+## Open source or Pro?
+
+### tarteaucitron.js — manual integration
+
+Use this library to host and configure your consent manager yourself.
+
+Initialize tarteaucitron.js, add the services used on your website and adapt their integration so that tarteaucitron can manage their loading.
+
+**Initializing the banner alone does not automatically block scripts already loaded elsewhere on your website.**
+
+[Follow the open-source installation guide](https://tarteaucitron.io/en/free-installation-open-source/).
+
+### tarteaucitron.io Pro — managed service
+
+Choose the Pro service for a simpler integration and additional features:
+
+- Automatic detection of supported third-party services.
+- Online configuration dashboard.
+- Consent statistics.
+- 50+ ready-to-use design themes.
+- Dedicated WordPress plugin.
+- Unlimited websites and unlimited traffic.
+- Hosted in France.
+
+<img width="1206" height="832" alt="screenshot-5" src="https://github.com/user-attachments/assets/fd1bfa4f-b853-49d7-8a5c-6ed68472de44" />
 
 
+The open-source library remains free. The Pro service is a separate paid offering.
+
+A 7-day free trial is available, with no credit card required and no automatic renewal.
+
+[Explore tarteaucitron.io Pro](https://tarteaucitron.io/en/).
+
+### Design themes — Pro
+
+Choose from 50+ ready-to-use themes directly from the tarteaucitron.io Pro dashboard, without editing CSS.
+
+Each theme customizes the entire consent interface: the cookie banner, consent panel, buttons, service descriptions, cookie list and permanent icon.
+
+The collection covers eight categories:
+
+- Accessibility and readability
+- Sports
+- Professions and industries
+- Nature and landscapes
+- Creative and playful
+- Minimal and elegant
+- Retro and technical
+- Events and seasonal designs
+
+<img width="1121" height="689" alt="screenshot-2" src="https://github.com/user-attachments/assets/f4a2ad8e-8db5-47f4-af5a-793fa7ba5d22" />
+
+
+All themes maintain equal visual prominence for accept and reject buttons.
+
+[Explore and try all themes in the interactive gallery](https://tarteaucitron.io/en/demonstration-tarteaucitron-templates/).
+
+These ready-to-use themes are exclusive to the Pro service. The open-source version retains its existing CSS customization options.
+
+## Consent and configuration
+
+Your website's behavior depends on the services you integrate and the options you enable, including Consent Mode settings.
+
+Test your implementation before consent, after acceptance and after rejection. Check for third-party scripts loaded independently by your website, plugins or tag manager.
+
+tarteaucitron.js provides consent management tools; using it does not, by itself, guarantee that your entire website complies with the GDPR.
+
+## Maintainer and community
+
+Originally created for a personal blog, tarteaucitron.js is maintained by Amauri Champeaux with contributions from the community.
+
+Bug reports, integration improvements, translations and documentation contributions are welcome.
+
+[Meet the developer](https://amauri.io/en/amauri-champeaux/) · [Contributors](https://github.com/AmauriC/tarteaucitron.js/graphs/contributors) · [Sponsors](https://tarteaucitron.io/en/thanks-sponsors/)
 
 # How to use
 
@@ -41,7 +126,9 @@ tarteaucitron.init({
     "serviceDefaultState": "wait", /* Default state (true - wait - false) */
 
     "showAlertSmall": false, /* Show the small banner on bottom right */
-    "cookieslist": false, /* Show the cookie list */
+    "showTitleBanner": false, /* Also show the title (middleBarHead) on the top/bottom banners */
+    "cookieslist": false, /* Show the cookie list in a mini banner */
+    "cookieslistEmbed": false, /* Show the cookie list on the control panel */
     
     "showIcon": true, /* Show cookie icon to manage cookies */
     // "iconSrc": "", /* Optional: URL or base64 encoded image */
@@ -59,7 +146,7 @@ tarteaucitron.init({
     "removeCredit": false, /* Remove credit link */
     "moreInfoLink": true, /* Show more info link */
     "useExternalCss": false, /* If false, the tarteaucitron.css file will be loaded */
-    "useExternalJs": false, /* If false, the tarteaucitron.services.js file will be loaded */
+    "useExternalJs": false, /* If false, the tarteaucitron.services.js file and lang files will be loaded */
 
     // "cookieDomain": ".my-multisite-domaine.fr", /* Shared cookie for subdomain website */
 
@@ -72,6 +159,9 @@ tarteaucitron.init({
 
     "googleConsentMode": true, /* Enable Google Consent Mode v2 for Google ads and GA4 */
     "bingConsentMode": true, /* Enable Bing Consent Mode for Clarity and Bing Ads */
+    "pianoConsentMode": true, /* Enable Piano Analytics Consent Mode */
+    "pianoConsentModeEssential": false, /* Load in Essential mode instead of opt-out by default */
+    "piwikConsentMode": true, /* Enable Piwik Consent Mode */
     "softConsentMode": false, /* Soft consent mode (consent is required to load the services) */
 
     "dataLayer": false, /* Send an event to dataLayer with the services status */
@@ -140,12 +230,11 @@ tarteaucitronCustomText = {
   'engage-twitter': 'Follow us on Twitter!'
 };
 ```
-
+<!--
 # Thanks to the sponsors 😊
 
-| ![Amaury Cleuziou](https://avatars.githubusercontent.com/u/26336203?v=4&s=60) | ![Route4me](https://tarteaucitron.io/images/route4me-min.png) |   |
-|---|---------------------------------------------------------------|---|
-|  [Amaury Cleuziou](https://github.com/MoryCorp) - first sponsor 🎉 | [Route Optimizer and Route Planner Software](https://route4me.com)                              |  |
-| |                                                               |   |
-
-
+| ![Amaury Cleuziou](https://avatars.githubusercontent.com/u/26336203?v=4&s=60) |                                                              |   |
+|---|--------------------------------------------------------------|---|
+|  [Amaury Cleuziou](https://github.com/MoryCorp) - first sponsor 🎉 |                                                              |  |
+| |                                                              |   |
+-->

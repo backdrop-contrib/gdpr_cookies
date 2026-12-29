@@ -38,6 +38,10 @@ function gdpr_cookies_init() {
     $icon_src = '';
   }
 
+  // Allow modules to override the language strings.
+  $custom_text = array();
+  backdrop_alter('gdpr_cookies_custom_text', $custom_text);
+
   // Pass the settings to the script.
   backdrop_add_js(array(
     'gdpr_cookies' => array(
@@ -46,12 +50,14 @@ function gdpr_cookies_init() {
       'defaultRejected' => $config->get('gdpr_cookies_default_rejected'),
       'hashtag' => $config->get('gdpr_cookies_hashtag'),
       // Appearance & Content.
+      'customText' => !empty($custom_text) ? $custom_text : FALSE,
       'orientation' => $config->get('gdpr_cookies_orientation'),
       'privacyUrl' => $privacy_url,
       'iconSrc' => $icon_src,
       'iconPosition' => $config->get('gdpr_cookies_icon_position') ?? 'BottomRight',
       'showAlertSmall' => $config->get('gdpr_cookies_show_alert_small'),
       'cookieslist' => $config->get('gdpr_cookies_cookieslist'),
+      'cookieslistEmbed' => $config->get('gdpr_cookies_cookieslist'),
       'removeCredit' => $config->get('gdpr_cookies_remove_credit'),
     ),
   ), 'setting');
@@ -123,7 +129,7 @@ function gdpr_cookies_module_implements_alter(&$implementations, $hook) {
 function gdpr_cookies_library_info() {
   $libraries['tarteaucitron'] = array(
     'title' => 'Tarte au Citron',
-    'version' => '1.20.2',
+    'version' => '1.40.0',
     'website' => 'https://tarteaucitron.io/',
     'js' => array(
       backdrop_get_path('module', 'gdpr_cookies') . '/libraries/tarteaucitron/tarteaucitron.js' => array(
@@ -146,6 +152,12 @@ function gdpr_cookies_library_info() {
         'type' => 'file',
         'scope' => 'footer',
         'weight' => -1,
+      ),
+    ),
+    'css' => array(
+      backdrop_get_path('module', 'gdpr_cookies') . '/libraries/tarteaucitron/css/tarteaucitron.css' => array(
+        'type' => 'file',
+        'every_page' => TRUE,
       ),
     ),
   );
@@ -600,7 +612,7 @@ function gdpr_cookies_settings_page() {
   $form['appearance']['gdpr_cookies_cookieslist'] = array(
     '#type' => 'checkbox',
     '#title' => t('Cookies List'),
-    '#description' => t('Display the list of cookies installed?'),
+    '#description' => t('Display the list of cookies installed in small banner. This is limited to those added by this website alone, and defined in the module; not any external ones, so the usefulness may be limited unless your website sets several internal cookies and these are defined as services.'),
     '#default_value' => $config->get('gdpr_cookies_cookieslist') ? TRUE : FALSE,
   );
   $form['appearance']['gdpr_cookies_remove_credit'] = array(
@@ -612,6 +624,17 @@ function gdpr_cookies_settings_page() {
 
   $form = system_settings_form($form);
   return $form;
+}
+
+/**
+ * Validation for the GDPR Cookies settings page.
+ */
+function gdpr_cookies_settings_page_validate($form, &$form_state) {
+  $icon_position = $form_state['values']['gdpr_cookies_icon_position'];
+  $show_alert_small = (bool) $form_state['values']['gdpr_cookies_show_alert_small'];
+  if ($icon_position == 'BottomRight' && $show_alert_small) {
+    form_set_error('gdpr_cookies_icon_position', t('The small alert banner will always display in the bottom right so choose a different location for the Icon position.'));
+  }
 }
 
 /**
