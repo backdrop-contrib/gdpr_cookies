@@ -70,6 +70,9 @@ inbuilt third party services.
 The included [`tarteaucitron.js`](https://github.com/AmauriC/tarteaucitron.js) library has a number of language files which
 provide in editable form the text of the on-screen messages.
 
+It is now possible to override these strings using `hook_gdpr_cookies_custom_text_alter()`.
+See `gdpr_cookies.api.php` for more information.
+
 ## Issues <!-- This section is required. -->
 Bugs and feature requests should be reported in [the Issue Queue](https://github.com/backdrop-contrib/gdpr_cookies/issues).
 
